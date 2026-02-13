@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary-pink: #ff4d6d;
+    --soft-pink: #fff0f3;
+    --deep-berry: #590d22;
+    --glass-white: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--soft-pink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+#heart-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.app {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--primary-pink);
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.score-board {
+    font-weight: 600;
+    color: var(--deep-berry);
+    background: white;
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--glass-white);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+    border: 1px solid white;
+}
+
+#question {
+    font-size: 1.4rem;
+    color: var(--deep-berry);
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.options {
+    display: grid;
+    gap: 15px;
+}
+
+.option-btn {
+    border: 2px solid #ffccd5;
+    padding: 16px;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--deep-berry);
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.option-btn:hover:not(:disabled) {
+    background: var(--soft-pink);
+    transform: translateY(-2px);
+    border-color: var(--primary-pink);
+}
+
+.option-btn:active {
+    transform: scale(0.98);
+}
+
+.option-btn.correct {
+    background: #d1e7dd !important;
+    border-color: #0f5132 !important;
+    color: #0f5132;
+}
+
+.option-btn.wrong {
+    background: #f8d7da !important;
+    border-color: #842029 !important;
+    color: #842029;
+}
+
+
+.progress {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.result-image-container img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.hidden { display: none; }
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: var(--primary-pink);
+    opacity: 0.4;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+/* Feedback Icon Styles */
+.feedback-icon {
+    position: fixed;
+    pointer-events: none;
+    font-size: 50px;
+    z-index: 1000;
+    animation: popAndFade 0.8s ease-out forwards;
+}
+
+@keyframes popAndFade {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -100%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -150%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Add a subtle shake for wrong answers */
+.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}

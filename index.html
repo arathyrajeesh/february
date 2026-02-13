@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Journey of Us ❤️</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="heart-container"></div>
+
+    <main class="app">
+        <header>
+            <h1>For You</h1>
+            <div class="score-board">Love Points: <span id="liveScore">0</span></div>
+        </header>
+
+        <div id="quizBox" class="card">
+            <h2 id="question">Question text</h2>
+            <div id="options" class="options"></div>
+            <p class="progress" id="progressText">Question 1 of 4</p>
+        </div>
+
+        <div id="resultBox" class="card hidden">            
+            <h2 class="result-title">Our Journey</h2>
+            <div class="result-image-container">
+                <img id="resultImage" src="" alt="Result Reaction" />
+            </div>
+            <p id="scoreText">You scored 0/0</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
